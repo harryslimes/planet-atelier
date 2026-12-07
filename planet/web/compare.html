@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlanetBench · Compare</title><link rel="stylesheet" href="build.css"><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="compare.css"></head>
+<body><header><a class="brand" href="gallery.html">◈ <span>PLANETBENCH<small>COMPARE PLANETS</small></span></a><nav><a href="gallery.html">Planet gallery ↗</a><a href="build.html">Build &amp; watch ↗</a></nav></header>
+<div class="gallery-page">
+<section class="gallery-head"><div><p class="eyebrow">STRUCTURE &amp; COMPLEXITY</p><h1>Compare planets</h1></div>
+<div class="filters"><select id="add" aria-label="Add a planet"><option value="">Add a planet…</option></select>
+<label for="grid">Comparison grid</label><select id="grid"><option value="">Auto</option><option value="48">48 × 96</option><option value="96">96 × 192</option><option value="192">192 × 384</option></select></div></section>
+<p class="muted" id="gridNote">Pick up to four planets. Every measure is computed on the same angular grid, so voxel count never enters a number: a simple planet made of a million blocks is not scored as more complex than an intricate one made of 200,000.</p>
+<div id="chips" class="chips"></div>
+<div id="views" class="views"></div>
+<p id="status" class="muted" role="status"></p>
+<section id="results" hidden>
+ <div class="table-wrap"><table id="metrics"><thead></thead><tbody></tbody></table></div>
+ <p class="muted">Select a row name to see what it measures. Bars show each value relative to the lowest and highest among the planets shown, not an absolute scale. These are descriptive measures, not quality scores.</p>
+ <h2 class="section-title">Curves</h2>
+ <div class="charts" id="charts"></div>
+ <h2 class="section-title">Surface maps <span class="toggle"><label><input type="radio" name="map" value="classes" checked> Colour classes</label><label><input type="radio" name="map" value="elevation"> Elevation</label></span></h2>
+ <p class="muted">Equirectangular projection of the comparison grid (north up, longitude −180° to 180°). This is exactly what the measures see.</p>
+ <div class="maps" id="maps"></div>
+</section>
+</div>
+<div id="tip" class="tip" hidden></div>
+<footer>PLANETBENCH <span>Analysis v1 · resampled per planet, cached per grid.</span></footer>
+<script type="module" src="compare.js"></script></body></html>

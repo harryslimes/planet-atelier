@@ -1,0 +1,20 @@
+const {chromium}=require('/home/jc230/.cache/ms-playwright-go/1.50.1/package');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'/home/jc230/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome',headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8095/?world=planet-meridian');
+ await page.waitForFunction(()=>window.planetDebug?.voxels>400000);
+ await page.evaluate(()=>{document.querySelector('#spin').checked=false;document.querySelector('#runPerformance').open=true;});
+ const summary=await page.locator('#performanceSummary').textContent();
+ const report=await page.evaluate(async()=>{const a=document.querySelector('#downloadPerformance');return (await fetch(a.href)).json();});
+ if(report.status!=='complete'||report.requests.peak_inflight!==8||report.requests.completion_tokens<=0)throw Error('Invalid report');
+ await page.screenshot({path:'results/planet/planetbench-829/viewer-performance.png'});
+ await page.selectOption('#kind','river');await page.selectOption('#feature',{index:1});
+ await page.waitForFunction(()=>window.planetDebug.lod==='full');
+ await page.screenshot({path:'results/planet/planetbench-829/viewer-river.png'});
+ const debug=await page.evaluate(()=>window.planetDebug);
+ require('fs').writeFileSync('results/planet/planetbench-829/viewer-check.json',JSON.stringify({summary,debug,errors},null,2));
+ console.log(JSON.stringify({summary,debug,errors}));
+ await browser.close();if(errors.length||debug.glError)process.exit(1);
+})().catch(e=>{console.error(e);process.exit(1)});

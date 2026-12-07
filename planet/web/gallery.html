@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlanetBench · Planets</title><link rel="stylesheet" href="build.css"><link rel="stylesheet" href="gallery.css"></head>
+<body><header><a class="brand" href="gallery.html">◈ <span>PLANETBENCH<small>PLANET GALLERY</small></span></a><nav><a href="compare.html">Compare ↗</a><a href="build.html">Build &amp; watch ↗</a><span id="building" class="muted"></span></nav></header>
+<div class="gallery-page">
+<section class="gallery-head"><div><p class="eyebrow">BUILT BY LOCAL AGENT TEAMS</p><h1>Planets</h1></div>
+<div class="filters" role="search">
+<input id="search" type="search" placeholder="Search titles and prompts" aria-label="Search titles and prompts">
+<select id="track" aria-label="Benchmark track"><option value="">All tracks</option><option value="recipes">Recipe planets</option><option value="workspace">Open workspace</option></select>
+<label><input id="showFailed" type="checkbox"> Failed &amp; unfinished</label>
+<label><input id="showTests" type="checkbox"> Test runs</label>
+</div></section>
+<p id="count" class="muted"></p>
+<div id="grid" class="grid" aria-live="polite"></div>
+<div id="compareBar" class="compare-bar" hidden><span id="compareCount"></span><button id="compareClear" type="button" class="link">Clear</button><a id="compareGo" class="primary">Compare structure &amp; complexity ↗</a></div>
+</div>
+<footer>PLANETBENCH <span>Thumbnails are captured in the WebGL viewer when a build finishes.</span></footer>
+<script type="module" src="gallery.js"></script></body></html>

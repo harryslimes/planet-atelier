@@ -1,0 +1,14 @@
+{
+ "name": "planetbench-v0.1",
+ "description": "Fixed open-workspace prompt suite. Settings are identical for every run; only prompt and seed vary.",
+ "settings": {"mode": "workspace", "foundation": "provided", "workers": 8, "target_voxels": 320000, "thinking": false,
+              "max_tasks": 8, "token_budget": 600000, "time_limit": 2400},
+ "seeds": [17, 29],
+ "prompts": [
+  {"id": "quad-continent", "text": "Quad-continent, lava, desert, jungle, artic tundra."},
+  {"id": "archipelago", "text": "An ocean world whose only land is a long chain of volcanic islands with reefs and black-sand beaches."},
+  {"id": "canyon-desert", "text": "A dry desert planet cut by deep branching canyons, with a single polar ice cap."},
+  {"id": "tidally-locked", "text": "A tidally locked world: a scorched day side, a frozen night side, and a habitable twilight ring between them."},
+  {"id": "open", "text": "Invent a coherent, visually interesting planet. Choose its geography and materials; reveal meaningful detail when zoomed in."}
+ ]
+}

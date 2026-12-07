@@ -1,0 +1,45 @@
+:root{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--surface:#0d161b;--ink:#e2e9e4}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.chip{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:5px 8px 5px 12px;font-size:12px;background:var(--surface)}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.chip button{background:none;border:0;color:var(--muted);font-size:14px;line-height:1;padding:2px 4px}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.view{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#090f14}
+.view iframe{width:100%;aspect-ratio:1;border:0;display:block;background:#090f14}
+.view .caption{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;font-size:12px;align-items:center;border-top:3px solid var(--c)}
+.view .caption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-wrap{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-weight:500;font-size:12px;color:var(--ink);background:#0f1a20;position:sticky;top:0}
+thead th i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+tr.group td{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;background:#0b1317;padding-top:14px}
+td.name{color:var(--ink);cursor:pointer;white-space:nowrap}
+td.name:after{content:'?';display:inline-grid;place-items:center;width:14px;height:14px;margin-left:7px;border:1px solid var(--line);border-radius:50%;color:var(--muted);font-size:9px;vertical-align:1px}
+tr.help td{color:var(--muted);font-size:12px;line-height:1.5;background:#0b1317}
+td.value{white-space:nowrap}
+.track{width:min(180px,100%);height:4px;margin-top:6px;background:#1a2a30;border-radius:0 4px 4px 0}
+.bar{height:4px;border-radius:0 4px 4px 0}
+td.value{cursor:help}td.value:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.section-title{margin:36px 0 8px;font-size:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.toggle{display:flex;gap:14px;font-size:13px;color:var(--muted);font-weight:400}.toggle label{display:flex;gap:6px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font-size:13px}.toggle input{width:auto;margin:0}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.chart{border:1px solid var(--line);border-radius:12px;padding:14px 14px 8px;background:var(--surface)}
+.chart h3{margin:0 0 2px;font-size:13px;font-weight:500}
+.chart p{margin:0 0 8px;font-size:11px;color:var(--muted);line-height:1.4}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px}
+.chart .legend span{display:flex;gap:5px;align-items:center}.chart .legend i{width:14px;height:2px;display:inline-block}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.map{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.map canvas{width:100%;aspect-ratio:2;display:block;image-rendering:pixelated}
+.map div{padding:8px 12px;font-size:12px;border-top:3px solid var(--c)}
+.tip{position:fixed;pointer-events:none;background:#16242b;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink);z-index:10;max-width:340px;line-height:1.5}
+.tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+@media (max-width:640px){.charts,.maps{grid-template-columns:1fr}}
+.chart .legend span:before{content:none;display:none}
+.map div{display:block;color:var(--ink)}
+#add{max-width:100%;min-width:0;flex:1 1 220px}.filters{max-width:100%}
+.view .caption a{white-space:nowrap;flex:none}
+table{table-layout:fixed}thead th:first-child,td.name{width:230px}
+.tip .muted{color:var(--muted);margin-top:4px}.tip b{font-weight:600}.tip div+div{margin-top:3px}

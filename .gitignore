@@ -1,0 +1,13 @@
+__pycache__/
+.venv*/
+node_modules/
+# Run artifacts: keep Markdown reports, not bulk data
+results/**
+!results/**/
+!results/**/*.md
+# Generated planet data served by the viewer
+planet/web/worlds/
+planet/web/planet.json
+planet/web/baseline.json
+planet/web/progress.json
+planet/web/performance.json
